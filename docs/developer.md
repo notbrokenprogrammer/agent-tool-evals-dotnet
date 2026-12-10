@@ -31,7 +31,7 @@ flowchart LR
 | 4. Память | MemoryRecord и Policy.Visible, HTTP-поиск и запись | PolicyTests, новая сессия после перезапуска в test_approve_race_conflict_memory_bus |
 | 5. Подтверждение | Proposals.cs, атомарное обновление и квитанция в Platform.cs | Отказ, четыре одновременных подтверждения и конфликт второй заявки |
 | 6. События и трассы | Telemetry.cs, MeteredClient и OTLP в Program.cs | Сопоставление eventId с приёмником, ошибка по тайм-ауту, файл живого запуска |
-| 7. Интеграция | Metagraph.Contracts, OpenAPI, compose.yaml, scripts/, CI, материалы защиты | Полный прогон из README на новых базах и проверка двух сервисов через Testcontainers |
+| 7. Интеграция | Metagraph.Contracts, OpenAPI, compose.yaml, scripts/, CI | Полный прогон из README на новых базах и проверка двух сервисов через Testcontainers |
 
 ## Состояния и гарантии
 
