@@ -1,0 +1,13 @@
+{
+  "gatewayRoute": "/api/llm-agents/",
+  "broker": "RabbitMQ",
+  "transport": "MassTransit",
+  "exchange": "metagraph.events.v1",
+  "receivedAgentEvents": 18,
+  "agentRunId": "ef0cc9a500ae473fade424263a4473e4",
+  "traceId": "1402c628a4d63ddd44a57ca6df158239",
+  "appliedVersion": 2,
+  "biReceipt": "845e2671-d505-4679-80ec-b862cab280e4",
+  "biResult": "applied",
+  "modelProfile": "demo"
+}

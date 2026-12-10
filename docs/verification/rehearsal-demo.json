@@ -1,0 +1,61 @@
+{
+  "time": "2026-12-10T17:49:49.906231+00:00",
+  "provider": "demo",
+  "runs": [
+    {
+      "outcome": "Rejected",
+      "runId": "7e290aa2f4da4e42819b99371e497ed1",
+      "model": "scripted-v1",
+      "elapsedMs": 258,
+      "traceId": "1c9331ae70a20aac87c7f519f6eb538d",
+      "tools": [
+        "GetObject",
+        "QueryProtocols",
+        "GetFragment",
+        "CreateProposal"
+      ],
+      "sources": [
+        "D-9"
+      ]
+    },
+    {
+      "outcome": "Applied",
+      "runId": "96bee45a6bcc4f6895497d7ec41dd632",
+      "model": "scripted-v1",
+      "elapsedMs": 51,
+      "traceId": "3ca4e03c16dac9e0437dd6d2552f6496",
+      "tools": [
+        "GetObject",
+        "QueryProtocols",
+        "GetFragment",
+        "CreateProposal"
+      ],
+      "sources": [
+        "D-9"
+      ]
+    },
+    {
+      "outcome": "Recall",
+      "runId": "7858566b3d334c2ab8bd1a55d61b46f0",
+      "model": "scripted-v1",
+      "elapsedMs": 177,
+      "traceId": "4b18a2adcf892b80a3fd020a0895408b",
+      "tools": [],
+      "sources": [
+        "D-9"
+      ]
+    }
+  ],
+  "cardAfterRestart": {
+    "id": "P-17",
+    "kind": "project",
+    "version": 2,
+    "text": "Каталог кафедральных проектов",
+    "supervisorId": "T-3"
+  },
+  "browserWidths": [
+    1440,
+    390
+  ],
+  "servicesRestartedBeforeRecall": true
+}

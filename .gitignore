@@ -1,5 +1,9 @@
 **/bin/
 **/obj/
-__pycache__/
+.data/
 .env
+*.sqlite*
 .DS_Store
+__pycache__/
+keys.env
+*.log

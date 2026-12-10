@@ -1,0 +1,111 @@
+{
+  "run": {
+    "scope": {
+      "agentId": "project-editor",
+      "userId": "alice",
+      "sessionId": "2555be57-04fd-4a6c-9630-bd4c3ed89717",
+      "taskId": "d065143f-d5ab-444e-8633-7292d2ea2564",
+      "runId": "68070bce61d643018f92c65c4073b512"
+    },
+    "configVersion": 2,
+    "provider": "local",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "status": "Completed",
+    "proposalId": "68070bce61d643018f92c65c4073b512",
+    "error": null,
+    "contextRecords": 0,
+    "elapsedMs": 13078,
+    "traceParent": "00-087de09ea6f69137d7cf85494a66940c-57926a7aa81c5a2f-03",
+    "answer": {
+      "text": "Предложение на замену руководителя проекта P-17 на преподавателя T-3 создано и подтверждено по протоколу.",
+      "contextSources": [
+        "D-9"
+      ]
+    }
+  },
+  "proposalAfterApproval": {
+    "id": "68070bce61d643018f92c65c4073b512",
+    "origin": {
+      "agentId": "project-editor",
+      "userId": "alice",
+      "sessionId": "2555be57-04fd-4a6c-9630-bd4c3ed89717",
+      "taskId": "d065143f-d5ab-444e-8633-7292d2ea2564",
+      "runId": "68070bce61d643018f92c65c4073b512"
+    },
+    "projectId": "P-17",
+    "teacherId": "T-3",
+    "sourceId": "D-9",
+    "expectedVersion": 1,
+    "sourceVersion": 1,
+    "reason": "Назначение руководителя проекта по протоколу.",
+    "status": "Applied",
+    "created": "2026-12-10T17:30:58.107747+00:00",
+    "decidedBy": "alice",
+    "decidedAt": "2026-12-10T17:31:03.967052+00:00",
+    "appliedVersion": 2
+  },
+  "confirmedFact": {
+    "id": "fact-68070bce61d643018f92c65c4073b512",
+    "kind": "semantic",
+    "text": "P-17: SupervisorId = T-3 (D-9)",
+    "origin": {
+      "agentId": "project-editor",
+      "userId": "alice",
+      "sessionId": "2555be57-04fd-4a6c-9630-bd4c3ed89717",
+      "taskId": "d065143f-d5ab-444e-8633-7292d2ea2564",
+      "runId": "68070bce61d643018f92c65c4073b512"
+    },
+    "source": "D-9",
+    "author": "alice",
+    "time": "2026-12-10T17:31:03.976919+00:00"
+  },
+  "cardAfterApproval": {
+    "id": "P-17",
+    "kind": "project",
+    "version": 2,
+    "text": "Каталог кафедральных проектов",
+    "supervisorId": "T-3"
+  },
+  "eventAfterApproval": {
+    "eventId": "26ca6c7e7d824eb1a7df97e1f688af41",
+    "schemaVersion": 1,
+    "time": "2026-12-10T17:31:03.979437+00:00",
+    "origin": {
+      "agentId": "project-editor",
+      "userId": "alice",
+      "sessionId": "2555be57-04fd-4a6c-9630-bd4c3ed89717",
+      "taskId": "d065143f-d5ab-444e-8633-7292d2ea2564",
+      "runId": "68070bce61d643018f92c65c4073b512"
+    },
+    "type": "ProposalApplied",
+    "traceId": "087de09ea6f69137d7cf85494a66940c",
+    "traceParent": "00-087de09ea6f69137d7cf85494a66940c-93180bf8d2d7fdcb-03",
+    "details": {
+      "version": 2
+    }
+  },
+  "recallInNewSession": {
+    "scope": {
+      "agentId": "project-editor",
+      "userId": "alice",
+      "sessionId": "07945d42-80d2-413f-8a91-db5b9be869f5",
+      "taskId": "f9fcd315-0c04-4e82-a83e-3a4bc3ada3fa",
+      "runId": "d206779e142545de92b271e2440a2aa2"
+    },
+    "configVersion": 2,
+    "provider": "local",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "status": "Completed",
+    "proposalId": null,
+    "error": null,
+    "contextRecords": 1,
+    "elapsedMs": 2889,
+    "traceParent": "00-d70f2f50ca4404e565b9d18262705b22-3b43e86baac5a80a-03",
+    "answer": {
+      "text": "Руководит проектом P-17 преподаватель с ID T-3 и протокол с ID D-9. Project: P-17, Teacher ID: T-3, Source ID: D-9.",
+      "contextSources": [
+        "D-9"
+      ]
+    }
+  }
+}

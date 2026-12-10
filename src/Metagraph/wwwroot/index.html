@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#192b2c">
+  <title>Метаграф · Консоль агентов</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<aside class="rail">
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Метаграф</div>
+  <nav aria-label="Рабочее пространство">
+    <button data-page="review" aria-current="page"><span class="nav-icon card-icon" aria-hidden="true"></span>Карточка проекта</button>
+    <button data-page="history" disabled><span class="nav-icon list-icon" aria-hidden="true"></span>Журнал запусков</button>
+    <button data-page="memory" disabled><span class="nav-icon layers-icon" aria-hidden="true"></span>Память агента</button>
+  </nav>
+  <div class="rail-foot"><span class="light" id="health-dot"></span><span id="health">Проверка API…</span></div>
+</aside>
+<main id="main">
+  <header class="topbar"><span>Кафедральные проекты <b>/</b> Консоль агентов</span>
+    <button id="logout" class="quiet" hidden>Выйти</button></header>
+  <div class="container">
+    <header class="heading"><h1 id="page-title">Проверка карточки</h1>
+      <p id="page-sub">Сверьте назначение руководителя с решением кафедры.</p></header>
+    <div id="message" role="status" aria-live="polite" hidden></div>
+    <section id="login" class="entry">
+      <form id="login-form" class="entry-form"><span class="kicker">Доступ к каталогу</span>
+        <h2>Вход в консоль</h2><label for="token">Токен пользователя</label>
+        <input id="token" type="password" required autocomplete="off" aria-describedby="token-help" placeholder="Введите токен">
+        <small id="token-help">Для локального стенда возьмите значение ALICE_TOKEN из файла keys.env.</small>
+        <button id="connect" class="primary">Открыть каталог <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="example"><span class="kicker">Пример из демоданных</span>
+        <h2>От протокола<br>к карточке проекта</h2>
+        <div class="graph" role="img" aria-label="Протокол D-9 связывает проект P-17 с преподавателем T-3">
+          <span class="node n1">P-17<small>Проект</small></span>
+          <span class="node n2">D-9<small>Протокол</small></span>
+          <span class="node n3">T-3<small>Преподаватель</small></span>
+        </div>
+      </div>
+    </section>
+    <section id="review" hidden>
+      <details id="composer" class="composer" open>
+        <summary><span class="spark" aria-hidden="true">✳</span><span>Параметры запуска</span>
+          <small id="profile"></small><span class="chevron" aria-hidden="true"></span></summary>
+        <form id="form"><label>Агент<select id="agent" required></select></label>
+          <label>Задача<textarea id="prompt" rows="2" maxlength="4000" required>Найди руководителя проекта P-17 по протоколу и предложи заполнить карточку.</textarea></label>
+          <div class="launch"><button id="run" class="primary">Запустить проверку <span aria-hidden="true">→</span></button></div>
+        </form>
+      </details>
+      <div id="record-view" class="record-view">
+        <article id="card" class="card">
+          <div class="meta"><span class="kicker">Карточка проекта</span><span class="code" id="project-id"></span></div>
+          <h2 id="project-title"></h2>
+          <div class="card-data"><div><span class="label">Руководитель проекта</span><strong id="supervisor"></strong></div>
+          <div><span class="label">Версия</span><strong id="version" class="version"></strong></div></div>
+        </article>
+        <article class="source" id="source-card">
+          <div class="meta"><span class="kicker">Основание назначения</span><span class="code" id="source-id" hidden></span></div>
+          <h2 id="source-title">Протокол заседания</h2>
+          <blockquote id="source">Здесь появится фрагмент протокола, который прочитает агент.</blockquote>
+          <small id="source-version"></small>
+        </article>
+      </div>
+      <section id="proposal" class="decision" hidden>
+        <div class="meta"><span class="kicker">Предложение агента</span><span class="chip" id="proposal-state"></span></div>
+        <h2 id="change"></h2><p id="reason"></p>
+        <div class="decision-foot"><p id="receipt"></p><div class="buttons" id="decisions">
+          <button id="reject" class="secondary">Отклонить</button><button id="approve" class="primary">Подтвердить <span aria-hidden="true">✓</span></button>
+        </div></div>
+      </section>
+    </section>
+    <section id="history" hidden>
+      <label class="picker">Запуск<select id="run-picker"></select></label>
+      <p id="history-empty" class="empty" hidden>Журнал появится после первого запуска.</p>
+      <article id="trace" class="box" hidden>
+        <div class="meta"><span class="kicker">Трасса запуска</span><span id="trace-profile" class="code"></span></div>
+        <h2 id="trace-result"></h2><div id="stats" class="stats"></div>
+        <div class="trace-head"><h3>Ход выполнения</h3><button id="open-proposal" class="secondary" hidden>Открыть предложение</button></div>
+        <ol id="events" class="events"></ol>
+      </article>
+    </section>
+    <section id="memory" hidden>
+      <div class="box"><div class="meta"><span class="kicker" id="memory-agent">Контекст сессии</span>
+        <button id="new-session" class="secondary">Новая сессия</button></div>
+        <div class="trace-head"><h2>Сохранённые записи</h2><span class="code" id="memory-count"></span></div>
+        <p class="label" id="memory-scope"></p><div id="memories"></div>
+        <button id="recall" class="secondary" hidden>Спросить о руководителе P-17</button>
+        <p id="recall-answer" class="answer" hidden></p>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

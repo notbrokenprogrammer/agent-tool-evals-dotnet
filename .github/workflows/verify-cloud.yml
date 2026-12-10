@@ -1,0 +1,38 @@
+name: Verify Ollama Cloud
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Ollama Cloud tool-calling model
+        default: gpt-oss:120b
+        required: true
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore --locked-mode
+      - run: dotnet build --no-restore
+      - name: Verify tool calls, the user decision and recall after restart
+        env:
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+          LIVE_PROVIDER: cloud
+          LIVE_MODEL: ${{ inputs.model }}
+          LIVE_RECEIPT: ${{ runner.temp }}/cloud-receipt.json
+        run: |
+          if [ -z "$OLLAMA_API_KEY" ]; then
+            echo "::error::Configure the OLLAMA_API_KEY repository secret."
+            exit 1
+          fi
+          python3 tests/integration.py Acceptance.test_live_provider
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cloud-receipt
+          path: ${{ runner.temp }}/cloud-receipt.json
+          if-no-files-found: error

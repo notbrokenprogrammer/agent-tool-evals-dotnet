@@ -1,0 +1,61 @@
+{
+  "time": "2026-12-10T17:50:40.515709+00:00",
+  "provider": "local",
+  "runs": [
+    {
+      "outcome": "Rejected",
+      "runId": "574cd273dce24728847ea4baad33383c",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "elapsedMs": 20317,
+      "traceId": "7d4253ef38992e8d7f5fa6e20ecfbec3",
+      "tools": [
+        "QueryProtocols",
+        "GetObject",
+        "GetFragment",
+        "CreateProposal"
+      ],
+      "sources": [
+        "D-9"
+      ]
+    },
+    {
+      "outcome": "Applied",
+      "runId": "7a8d82ef572d46b792da2960d88539c1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "elapsedMs": 26349,
+      "traceId": "15375a9b1b227ba4d0bb5d67648eaa4e",
+      "tools": [
+        "GetObject",
+        "QueryProtocols",
+        "GetFragment",
+        "CreateProposal"
+      ],
+      "sources": [
+        "D-9"
+      ]
+    },
+    {
+      "outcome": "Recall",
+      "runId": "e83ee6632cde414cb14fd0e4549687cf",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "elapsedMs": 4304,
+      "traceId": "3af3bc0cc62df489f2c5c06482f7acd1",
+      "tools": [],
+      "sources": [
+        "D-9"
+      ]
+    }
+  ],
+  "cardAfterRestart": {
+    "id": "P-17",
+    "kind": "project",
+    "version": 2,
+    "text": "Каталог кафедральных проектов",
+    "supervisorId": "T-3"
+  },
+  "browserWidths": [
+    1440,
+    390
+  ],
+  "servicesRestartedBeforeRecall": true
+}

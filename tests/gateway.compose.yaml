@@ -1,0 +1,33 @@
+services:
+  rabbitmq:
+    networks: [events, subscriber]
+    ports: ["127.0.0.1:45672:5672"]
+  agent-core:
+    image: metagraph-peer:ci
+    pull_policy: never
+    networks: [api]
+    environment:
+      SERVICE_ROLE: platform
+      PLATFORM_TOKEN: ${PLATFORM_TOKEN:?}
+      DB_PATH: /data/core.sqlite
+  llm-agents:
+    build: !reset null
+    image: metagraph-peer:ci
+    pull_policy: never
+    networks: [api, events]
+    healthcheck:
+      disable: true
+    depends_on:
+      agent-core: {condition: service_started}
+      rabbitmq: {condition: service_healthy}
+    environment:
+      DB_PATH: /data/agents.sqlite
+      PLATFORM_URL: http://agent-core:8080/v1
+      ALICE_TOKEN: ${ALICE_TOKEN:?}
+      BOB_TOKEN: ${BOB_TOKEN:?}
+      PLATFORM_TOKEN: ${PLATFORM_TOKEN:?}
+      Broker__Host: rabbitmq
+      Broker__User: reports_demo
+      Broker__Password: ${BROKER_PASSWORD:?}
+networks:
+  subscriber: {}

@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/MafSession/MafSession.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Metagraph.Contracts/Metagraph.Contracts.csproj" />
+    <Project Path="src/Metagraph/Metagraph.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Containers/Containers.csproj" />
+    <Project Path="tests/Unit/Unit.csproj" />
+  </Folder>
+</Solution>

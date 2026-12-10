@@ -1,0 +1,38 @@
+{
+  "run": {
+    "scope": {
+      "agentId": "project-editor",
+      "userId": "alice",
+      "sessionId": "example",
+      "taskId": "no-proposal-tool",
+      "runId": "f98f2734106f4250813f415cf115b089"
+    },
+    "configVersion": 2,
+    "provider": "demo",
+    "model": "scripted-v1",
+    "status": "Failed",
+    "proposalId": null,
+    "error": "proposal_not_returned",
+    "contextRecords": 0,
+    "elapsedMs": 156
+  },
+  "lastEvent": {
+    "eventId": "f738bc1e4d98486bbe271cd077d24677",
+    "schemaVersion": 1,
+    "time": "2026-12-10T17:18:02.438866+00:00",
+    "origin": {
+      "agentId": "project-editor",
+      "userId": "alice",
+      "sessionId": "example",
+      "taskId": "no-proposal-tool",
+      "runId": "f98f2734106f4250813f415cf115b089"
+    },
+    "type": "AgentRunFailed",
+    "traceId": "32469c79fc70ef011972b72a46aa4c3b",
+    "traceParent": "00-32469c79fc70ef011972b72a46aa4c3b-b0611758398aad1b-03",
+    "details": {
+      "error": "proposal_not_returned",
+      "elapsedMs": 156
+    }
+  }
+}
