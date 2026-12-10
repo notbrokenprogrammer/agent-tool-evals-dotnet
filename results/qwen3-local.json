@@ -1,0 +1,75 @@
+{
+  "timestampUtc": "2026-12-10T18:28:39.694302+00:00",
+  "provider": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "summary": {
+    "attempted": 3,
+    "passed": 3,
+    "incorrect": 0,
+    "runtimeErrors": 0,
+    "medianFirstMs": 4161,
+    "medianFollowupMs": 1439
+  },
+  "trials": [
+    {
+      "provider": "local",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "passed": true,
+      "first": {
+        "calls": 1,
+        "validReads": 1,
+        "retrieved": true,
+        "elapsedMs": 7548,
+        "inputTokens": 478,
+        "outputTokens": 50
+      },
+      "followup": {
+        "calls": 0,
+        "recalled": true,
+        "elapsedMs": 2108,
+        "inputTokens": 349,
+        "outputTokens": 11
+      }
+    },
+    {
+      "provider": "local",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "passed": true,
+      "first": {
+        "calls": 1,
+        "validReads": 1,
+        "retrieved": true,
+        "elapsedMs": 4061,
+        "inputTokens": 477,
+        "outputTokens": 49
+      },
+      "followup": {
+        "calls": 0,
+        "recalled": true,
+        "elapsedMs": 1357,
+        "inputTokens": 347,
+        "outputTokens": 10
+      }
+    },
+    {
+      "provider": "local",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "passed": true,
+      "first": {
+        "calls": 1,
+        "validReads": 1,
+        "retrieved": true,
+        "elapsedMs": 4161,
+        "inputTokens": 477,
+        "outputTokens": 49
+      },
+      "followup": {
+        "calls": 0,
+        "recalled": true,
+        "elapsedMs": 1439,
+        "inputTokens": 347,
+        "outputTokens": 10
+      }
+    }
+  ]
+}

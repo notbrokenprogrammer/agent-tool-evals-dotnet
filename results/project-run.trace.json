@@ -1,0 +1,83 @@
+{
+  "run": {
+    "provider": "local",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "status": "Completed",
+    "elapsedMs": 13078
+  },
+  "sequence": [
+    {
+      "event": "ModelResponded",
+      "details": {
+        "elapsedMs": 1560,
+        "inputTokens": 486,
+        "outputTokens": 24,
+        "estimatedUsd": null
+      }
+    },
+    {
+      "event": "ToolCalled",
+      "details": {
+        "name": "QueryProtocols",
+        "elapsedMs": 19
+      }
+    },
+    {
+      "event": "ModelResponded",
+      "details": {
+        "elapsedMs": 1360,
+        "inputTokens": 541,
+        "outputTokens": 22,
+        "estimatedUsd": null
+      }
+    },
+    {
+      "event": "ToolCalled",
+      "details": {
+        "name": "GetFragment",
+        "elapsedMs": 5
+      }
+    },
+    {
+      "event": "ModelResponded",
+      "details": {
+        "elapsedMs": 1895,
+        "inputTokens": 634,
+        "outputTokens": 21,
+        "estimatedUsd": null
+      }
+    },
+    {
+      "event": "ToolCalled",
+      "details": {
+        "name": "GetObject",
+        "elapsedMs": 2
+      }
+    },
+    {
+      "event": "ModelResponded",
+      "details": {
+        "elapsedMs": 3282,
+        "inputTokens": 706,
+        "outputTokens": 42,
+        "estimatedUsd": null
+      }
+    },
+    {
+      "event": "ToolCalled",
+      "details": {
+        "name": "CreateProposal",
+        "elapsedMs": 17
+      }
+    },
+    {
+      "event": "ModelResponded",
+      "details": {
+        "elapsedMs": 4754,
+        "inputTokens": 1012,
+        "outputTokens": 38,
+        "estimatedUsd": null
+      }
+    }
+  ]
+}

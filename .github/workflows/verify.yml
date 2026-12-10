@@ -1,0 +1,15 @@
+name: Build and verify evaluation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore src/MafSession --locked-mode
+      - run: dotnet build src/MafSession -c Release --no-restore
+      - run: python3 -m unittest discover -s evals
