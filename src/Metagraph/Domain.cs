@@ -18,7 +18,7 @@ public static class Policy
     public static void Validate(AgentSettings s)
     {
         Fault.Require(s.Name?.Trim().Length is > 0 and <= 100 && s.Purpose?.Trim().Length is > 0 and <= 500
-            && s.Instructions?.Trim().Length is > 0 and <= 3000 && s.Provider is "demo" or "local" or "cloud"
+            && s.Instructions?.Trim().Length is > 0 and <= 3000 && s.Provider is "demo" or "local" or "cloud" or "qwen"
             && s.Model?.Length is > 0 and <= 100 && s.MemoryLimit is >= 0 and <= 20
             && s.Tools is { Length: > 0 } && s.Tools.All(Tools.Contains) && s.Tools.Distinct().Count() == s.Tools.Length
             && s.AllowedUsers is not null && s.AllowedUsers.All(Identifier), 400, "invalid_agent");

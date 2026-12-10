@@ -1,0 +1,50 @@
+{
+  "verifiedAtUtc": "2026-12-10T20:00:03+00:00",
+  "responses": [
+    {
+      "elapsedMs": 13092,
+      "inputTokens": 477,
+      "outputTokens": 24
+    },
+    {
+      "elapsedMs": 2292,
+      "inputTokens": 531,
+      "outputTokens": 21
+    },
+    {
+      "elapsedMs": 3405,
+      "inputTokens": 623,
+      "outputTokens": 22
+    },
+    {
+      "elapsedMs": 6527,
+      "inputTokens": 716,
+      "outputTokens": 49
+    },
+    {
+      "elapsedMs": 6956,
+      "inputTokens": 978,
+      "outputTokens": 36
+    }
+  ],
+  "provider": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "runId": "84b98971498d4c8c80f953f52d802636",
+  "traceId": "c651d97840fcf5bcea1c2e8abe864353",
+  "toolCalls": [
+    "QueryProtocols",
+    "GetObject",
+    "GetFragment",
+    "CreateProposal"
+  ],
+  "elapsedMs": 32614,
+  "projectId": "P-17",
+  "teacherId": "T-3",
+  "sourceId": "D-9",
+  "appliedVersion": 2,
+  "recallRunId": "041081b95f2442cb85b29b3f1548656b",
+  "recallSources": [
+    "D-9"
+  ],
+  "verifiedAfterRestart": true
+}

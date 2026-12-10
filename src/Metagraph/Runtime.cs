@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using System.Net.Http.Headers;
+using System.ClientModel;
+using OpenAI;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using OllamaSharp;
@@ -11,6 +13,13 @@ public class Runtime(Store db, PlatformClient platform, Proposals proposals, Tel
     private IChatClient Model(AgentSettings s, string? recallText)
     {
         if (s.Provider == "demo") return new ScriptedClient(recallText);
+        if (s.Provider == "qwen")
+        {
+            var key = config["QWEN_API_KEY"];
+            Fault.Require(!string.IsNullOrWhiteSpace(key), 503, "qwen_key_missing");
+            var options = new OpenAIClientOptions { Endpoint = new Uri("https://taynik.store/api/ai/v1") };
+            return new OpenAIClient(new ApiKeyCredential(key!), options).GetChatClient(s.Model).AsIChatClient();
+        }
         var http = clients.CreateClient(s.Provider);
         if (s.Provider == "cloud")
         {

@@ -6,7 +6,7 @@
 flowchart LR
   U[Консоль] --> A[Agent API и каталог]
   A --> R[Microsoft Agent Framework]
-  R <--> M[Ollama / Ollama Cloud / сценарная модель]
+  R <--> M[Ollama / Ollama Cloud / Qwen API / сценарная модель]
   R --> T[Типизированные инструменты]
   R <--> C[Память]
   T --> P[Предложение]
@@ -26,7 +26,7 @@ flowchart LR
 | Роль | Результат в src/Metagraph | Где проверить |
 |---|---|---|
 | 1. API и каталог | Catalog.cs, wwwroot, настройки и ACL, Dockerfile | Создание/изменение/удаление, версии и чтение после рестарта в test_catalog_restart_and_auth |
-| 2. Runtime и модели | Runtime.cs, ModelClients.cs, ChatClientAgent, профили demo/local/cloud | test_live_provider, test_model_deadline_and_error_trace, test_permission_revoked_and_bad_output |
+| 2. Runtime и модели | Runtime.cs, ModelClients.cs, ChatClientAgent, профили demo/local/cloud/qwen | test_live_provider, test_model_deadline_and_error_trace, test_permission_revoked_and_bad_output |
 | 3. Инструменты | AgentTools.cs и PlatformClient, ограничение набора функций | test_platform_contract, ForbiddenToolFailsBeforeAnyNetworkCall, трасса живой модели |
 | 4. Память | MemoryRecord и Policy.Visible, HTTP-поиск и запись | PolicyTests, новая сессия после перезапуска в test_approve_race_conflict_memory_bus |
 | 5. Подтверждение | Proposals.cs, атомарное обновление и квитанция в Platform.cs | Отказ, четыре одновременных подтверждения и конфликт второй заявки |

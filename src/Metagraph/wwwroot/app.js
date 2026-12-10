@@ -4,7 +4,7 @@ const node = (tag, value) => {
   item.textContent = value;
   return item;
 };
-const names = {demo:'Сценарный режим', local:'Локальная модель', cloud:'Облачная модель'};
+const names = {demo:'Сценарный режим', local:'Локальная модель', cloud:'Ollama Cloud', qwen:'Qwen API'};
 const pages = {
   review: ['Проверка карточки', 'Сверьте назначение руководителя с решением кафедры.'],
   history: ['Журнал запусков', 'Просмотрите вызовы модели, инструменты и результат проверки.'],
@@ -22,7 +22,7 @@ const errors = {
   authentication_required:'Проверьте токен пользователя.', permission_revoked:'Доступ к решению отозван.',
   version_conflict:'Версия карточки изменилась. Для новой версии нужна новая проверка.',
   decision_conflict:'Другой запрос уже изменил состояние предложения.', timeout:'Истекло время ожидания модели.',
-  provider_or_platform_unavailable:'Провайдер или платформа недоступны.', cloud_key_missing:'На сервере отсутствует ключ облачной модели.',
+  provider_or_platform_unavailable:'Провайдер или платформа недоступны.', qwen_key_missing:'На сервере отсутствует QWEN_API_KEY.', cloud_key_missing:'На сервере отсутствует ключ облачной модели.',
   proposal_not_returned:'Агент завершил работу без проверенного предложения.', model_execution_failed:'Модель не смогла завершить запуск.'
 };
 const dateTime = value => new Date(value).toLocaleString('ru-RU', {dateStyle:'short', timeStyle:'short'});

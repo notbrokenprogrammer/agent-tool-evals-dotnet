@@ -32,6 +32,7 @@ services:
       BOB_TOKEN: ${BOB_TOKEN:?generate keys.env}
       PLATFORM_TOKEN: ${PLATFORM_TOKEN:?generate keys.env}
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      QWEN_API_KEY: ${QWEN_API_KEY:-}
       OLLAMA_API_KEY: ${OLLAMA_API_KEY:-}
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
     ports: ["127.0.0.1:5280:8080"]

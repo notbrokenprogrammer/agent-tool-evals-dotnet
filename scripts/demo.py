@@ -8,7 +8,7 @@ if __name__ == "__main__":
     parser.add_argument("--url",default="http://127.0.0.1:5280")
     parser.add_argument("--keys",type=Path,default=Path(".data/keys.env"))
     parser.add_argument("--decision",choices=["approve","reject"],default="approve")
-    parser.add_argument("--provider",choices=["demo","local","cloud"],default="demo")
+    parser.add_argument("--provider",choices=["demo","local","cloud","qwen"],default="demo")
     parser.add_argument("--model")
     args = parser.parse_args()
     secrets = dict(line.split("=",1) for line in args.keys.read_text().splitlines())
@@ -23,7 +23,7 @@ if __name__ == "__main__":
     agent = api("/agents/project-editor")
     if args.provider != agent["settings"]["provider"] or args.model:
         settings = dict(agent["settings"],provider=args.provider,
-                        model=args.model or {"demo":"scripted-v1","local":"qwen3:4b-instruct-2507-q4_K_M","cloud":"gpt-oss:120b"}[args.provider])
+                        model=args.model or {"demo":"scripted-v1","local":"qwen3:4b-instruct-2507-q4_K_M","cloud":"gpt-oss:120b","qwen":"qwen3.8-flash"}[args.provider])
         api("/agents/project-editor",settings,"PUT")
     run = api("/agents/project-editor/runs",{"sessionId":"defense","taskId":"check-p17",
         "prompt":"Найди руководителя проекта P-17 по протоколу и предложи заполнить карточку."})

@@ -8,6 +8,7 @@
   <ItemGroup>
     <ProjectReference Include="../Metagraph.Contracts/Metagraph.Contracts.csproj" />
     <PackageReference Include="Microsoft.Agents.AI" Version="1.25.0" />
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.10.0" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.7" />
     <PackageReference Include="MassTransit.RabbitMQ" Version="8.5.12" />
     <PackageReference Include="NATS.Client.JetStream" Version="3.4.1" />

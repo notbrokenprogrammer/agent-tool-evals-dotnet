@@ -1,0 +1,50 @@
+{
+  "verifiedAtUtc": "2026-12-10T19:59:48+00:00",
+  "responses": [
+    {
+      "elapsedMs": 15582,
+      "inputTokens": 633,
+      "outputTokens": 134
+    },
+    {
+      "elapsedMs": 6010,
+      "inputTokens": 828,
+      "outputTokens": 43
+    },
+    {
+      "elapsedMs": 4302,
+      "inputTokens": 897,
+      "outputTokens": 37
+    },
+    {
+      "elapsedMs": 5287,
+      "inputTokens": 1009,
+      "outputTokens": 119
+    },
+    {
+      "elapsedMs": 3382,
+      "inputTokens": 1402,
+      "outputTokens": 69
+    }
+  ],
+  "provider": "qwen",
+  "model": "qwen3.8-flash",
+  "runId": "37697c84f6424b05b51acef51c957f38",
+  "traceId": "86e6e28c8d7e089c37a69057e900ff4d",
+  "toolCalls": [
+    "GetObject",
+    "QueryProtocols",
+    "GetFragment",
+    "CreateProposal"
+  ],
+  "elapsedMs": 34931,
+  "projectId": "P-17",
+  "teacherId": "T-3",
+  "sourceId": "D-9",
+  "appliedVersion": 2,
+  "recallRunId": "a535978a14e24a5a986d33f82f49f2ab",
+  "recallSources": [
+    "D-9"
+  ],
+  "verifiedAfterRestart": true
+}

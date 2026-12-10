@@ -1,5 +1,6 @@
 """Black-box acceptance suite. Each test owns two HTTP services and fresh SQLite files."""
 import concurrent.futures
+from datetime import datetime, timezone
 import json
 import os
 import threading
@@ -166,7 +167,7 @@ class Acceptance(unittest.TestCase):
         failure = next(e for e in trace if e["type"] == "ModelFailed")
         self.assertGreater(failure["details"]["elapsedMs"], 0)
 
-    @unittest.skipUnless(os.environ.get("LIVE_PROVIDER"),"set LIVE_PROVIDER=local or cloud")
+    @unittest.skipUnless(os.environ.get("LIVE_PROVIDER"),"set LIVE_PROVIDER=local, cloud or qwen")
     def test_live_provider(self):
         provider = os.environ["LIVE_PROVIDER"]
         path = "/agents/"+self.agent
@@ -193,7 +194,10 @@ class Acceptance(unittest.TestCase):
         self.assertIn("T-3", recall["answer"]["text"])
         self.assertIn("D-9", recall["answer"]["text"])
         if output := os.environ.get("LIVE_RECEIPT"):
-            receipt = {"provider":provider, "model":run["model"], "runId":run["scope"]["runId"],
+            replies = [e["details"] for e in trace if e["type"] == "ModelResponded"]
+            receipt = {"verifiedAtUtc":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                       "responses":[{k:r.get(k) for k in ("elapsedMs","inputTokens","outputTokens")} for r in replies],
+                       "provider":provider, "model":run["model"], "runId":run["scope"]["runId"],
                        "traceId":trace[0]["traceId"], "toolCalls":called, "elapsedMs":run["elapsedMs"],
                        "projectId":pending["projectId"], "teacherId":pending["teacherId"], "sourceId":pending["sourceId"],
                        "appliedVersion":self.call("/objects/P-17")["version"], "recallRunId":recall["scope"]["runId"],

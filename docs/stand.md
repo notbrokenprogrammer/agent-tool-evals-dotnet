@@ -42,7 +42,17 @@ python3 scripts/demo.py --decision reject
 python3 scripts/demo.py --provider local --model qwen3:4b-instruct-2507-q4_K_M
 ```
 
-Адрес локальной Ollama задаёт `OLLAMA_URL` (по умолчанию `http://127.0.0.1:11434`). Для Ollama Cloud передайте `OLLAMA_API_KEY` **процессу API** до запуска стенда. Клиент принимает `--provider cloud --model <модель_аккаунта>`. Внешний профиль подготовлен, живое испытание выполнено для локальной модели.
+Адрес локальной Ollama задаёт `OLLAMA_URL` (по умолчанию `http://127.0.0.1:11434`). Для Ollama Cloud передайте `OLLAMA_API_KEY` **процессу API** до запуска стенда. Клиент принимает `--provider cloud --model <модель_аккаунта>`. Для Ollama Cloud используется отдельный ключ этого сервиса.
+
+### Внешняя Qwen3.8 Flash
+
+Для профиля `qwen` API обращается к `https://taynik.store/api/ai/v1` по протоколу Chat Completions. Перед запуском стенда передайте процессу API ключ через переменную окружения `QWEN_API_KEY`. На свежей карточке запустите:
+
+```bash
+python3 scripts/demo.py --provider qwen --model qwen3.8-flash
+```
+
+Для проверки двух сервисов на временных базах выполните `dotnet build`, затем `LIVE_PROVIDER=qwen LIVE_MODEL=qwen3.8-flash python3 tests/integration.py Acceptance.test_live_provider`. Тест читает протокол, проверяет предложение, подтверждает изменение, перезапускает сервисы и сверяет источник ответа в новой сессии.
 
 ## Docker Compose
 
